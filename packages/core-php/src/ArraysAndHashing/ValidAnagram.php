@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace NeetCode\Core\ArraysAndHashing;
 
 use NeetCode\Core\Contracts\ProblemDefinition;
-use NeetCode\Core\Exceptions\UnsolvedException;
 
 /**
  * 242. Valid Anagram
@@ -48,7 +47,12 @@ final class ValidAnagram implements ProblemDefinition
      */
     public static function sorting(string $s, string $t): bool
     {
-        throw new UnsolvedException(self::SLUG, 'sorting', self::PATH);
+        $arr1 = mb_str_split($s);
+        $arr2 = mb_str_split($t);
+        sort($arr1);
+        sort($arr2);
+
+        return $arr1 === $arr2;
     }
 
     /**
@@ -59,6 +63,17 @@ final class ValidAnagram implements ProblemDefinition
      */
     public static function hashMap(string $s, string $t): bool
     {
-        throw new UnsolvedException(self::SLUG, 'hash-map', self::PATH);
+        $arr1 = mb_str_split($s);
+        $arr2 = mb_str_split($t);
+        $new_arr1 = [];
+        $new_arr2 = [];
+        foreach ($arr1 as $value) {
+            $new_arr1[$value] = ($new_arr1[$value] ?? 0) + 1;
+        }
+        foreach ($arr2 as $value) {
+            $new_arr2[$value] = ($new_arr2[$value] ?? 0) + 1;
+        }
+
+        return $new_arr1 == $new_arr2;
     }
 }
