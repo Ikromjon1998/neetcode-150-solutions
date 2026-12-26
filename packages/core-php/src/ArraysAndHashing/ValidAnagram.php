@@ -63,17 +63,6 @@ final class ValidAnagram implements ProblemDefinition
      */
     public static function hashMap(string $s, string $t): bool
     {
-        $arr1 = mb_str_split($s);
-        $arr2 = mb_str_split($t);
-        $new_arr1 = [];
-        $new_arr2 = [];
-        foreach ($arr1 as $value) {
-            $new_arr1[$value] = ($new_arr1[$value] ?? 0) + 1;
-        }
-        foreach ($arr2 as $value) {
-            $new_arr2[$value] = ($new_arr2[$value] ?? 0) + 1;
-        }
-
-        return $new_arr1 == $new_arr2;
+        return array_count_values(mb_str_split($s)) == array_count_values(mb_str_split($t));
     }
 }

@@ -8,7 +8,7 @@
 | | sorting | hash-map |
 |---|---|---|
 | Python | `sorted(s) == sorted(t)` | one dict: +1 for each char of `s`, −1 for `t`, then all zero |
-| PHP | `mb_str_split`, `sort`, compare with `===` | two tallies, compared with `==` |
+| PHP | `mb_str_split`, `sort`, compare with `===` | `array_count_values(mb_str_split(...))` for each, compared with `==` |
 | TypeScript | `[...s].sort().join("")`, compare strings | two `Map`s, compare `size`, then every entry |
 
 All three run in O(n log n) / O(n) for sorting and O(n) / O(k) for hash-map. What differed was
@@ -81,6 +81,12 @@ non-ASCII input". For this problem the contract's non-ASCII case does not catch 
 `{"s": "Ёё", "t": "Бс", "expected": false}` in `0242-valid-anagram.json` would.
 
 ## What I would do differently
+
+- My first PHP hash-map was two hand-written `foreach` tallies. `array_count_values` is exactly
+  that loop, built in — PHP's answer to Python's `Counter`. The one-liner keeps the same
+  complexity (O(n) time; O(n) space, because `mb_str_split` builds an array of characters
+  first). Don't confuse it with `count_chars`, which also counts but counts **bytes**, so it
+  has the same `"Ёё"` / `"Бс"` problem as `str_split`.
 
 - Python's single map (+1 for `s`, −1 for `t`, check all zero) avoids comparing two maps
   entirely, so the TypeScript equality problem never comes up. Worth trying first next time.
