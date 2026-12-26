@@ -13,10 +13,8 @@
  */
 
 import { defineProblem } from "../define-problem";
-import { UnsolvedError } from "../errors";
 
 export const SLUG = "valid-anagram";
-const PATH = "packages/core-ts/src/arrays-and-hashing/valid-anagram.ts";
 
 /**
  * Sort both strings — target: O(n log n) time, O(n) space.
@@ -25,7 +23,7 @@ const PATH = "packages/core-ts/src/arrays-and-hashing/valid-anagram.ts";
  * something — but the sort dominates, and all three languages must copy the string to sort it.
  */
 export function validAnagramSorting(s: string, t: string): boolean {
-  throw new UnsolvedError(SLUG, "sorting", PATH);
+  return [...s].sort().join("") === [...t].sort().join("");
 }
 
 /**
@@ -35,7 +33,22 @@ export function validAnagramSorting(s: string, t: string): boolean {
  * decides it. O(k) in the alphabet size, not the input length.
  */
 export function validAnagramHashMap(s: string, t: string): boolean {
-  throw new UnsolvedError(SLUG, "hash-map", PATH);
+  const sMap: Map<string, number> = new Map();
+  const tMap: Map<string, number> = new Map();
+  for (const char of s) {
+    sMap.set(char, (sMap.get(char) ?? 0) + 1);
+  }
+  for (const char of t) {
+    tMap.set(char, (tMap.get(char) ?? 0) + 1);
+  }
+  if (sMap.size !== tMap.size) return false; // different number of distinct characters
+
+  for (const [key, value] of sMap) {
+    if (tMap.get(key) !== value) {
+      return false;
+    }
+  }
+  return true;
 }
 
 export const validAnagram = defineProblem(SLUG, {
