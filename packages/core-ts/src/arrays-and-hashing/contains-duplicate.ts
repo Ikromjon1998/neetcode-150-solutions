@@ -13,10 +13,8 @@
  */
 
 import { defineProblem } from "../define-problem";
-import { UnsolvedError } from "../errors";
 
 export const SLUG = "contains-duplicate";
-const PATH = "packages/core-ts/src/arrays-and-hashing/contains-duplicate.ts";
 
 /**
  * Compare every pair — target: O(n^2) time, O(1) space.
