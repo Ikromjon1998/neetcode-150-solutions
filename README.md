@@ -22,6 +22,9 @@ packages/core-ts/src/<topic>/<problem>.ts
 packages/core-php/src/<Topic>/<Problem>.php
 ```
 
+**My notes** — what differed between the languages and the mistakes I made — are in
+[`notes/`](notes/), one file per problem.
+
 Everything else comes from the platform: the tests, the problem briefs, the three web
 applications, and the tooling.
 
@@ -46,7 +49,10 @@ surfaced so far:
 
 - `1 * 0 * -3` is `-0` in JavaScript, and `-0 === 0` is `true`, so it hides from every ordinary
   comparison. Python and PHP integers have no signed zero at all.
-- PHP strings are byte arrays: `strlen("héllo")` is 6, not 5.
+- PHP strings are byte arrays: `strlen("héllo")` is 6, not 5. `str_split` thinks `"Ёё"` and
+  `"Бс"` are anagrams — same four bytes, different characters.
+- `==` on two arrays compares contents in Python and PHP, and identity in TypeScript.
+  `sMap == tMap` is never true, even for identical maps.
 - A `Map` compares array keys by reference, so a character-count array can be a dictionary key in
   Python but has to be serialised in TypeScript — and in PHP too, for the opposite reason.
 
