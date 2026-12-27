@@ -1,5 +1,7 @@
 # 242. Valid Anagram — my notes
 
+*Русская версия: [0242-valid-anagram.ru.md](0242-valid-anagram.ru.md)*
+
 **Brief:** [docs/problems/0242-valid-anagram.md](../docs/problems/0242-valid-anagram.md) ·
 **Solved:** Python (September 2026), PHP and TypeScript (December 2026)
 
@@ -11,8 +13,10 @@
 | PHP | `mb_str_split`, `sort`, compare with `===` | `array_count_values(mb_str_split(...))` for each, compared with `==` |
 | TypeScript | `[...s].sort().join("")`, compare strings | two `Map`s, compare `size`, then every entry |
 
-All three run in O(n log n) / O(n) for sorting and O(n) / O(k) for hash-map. What differed was
-everything around the algorithm.
+Sorting is O(n log n) time and O(n) space in all three. Hash-map is O(n) time everywhere; its
+space is O(k) in Python and TypeScript, which iterate the string directly, but O(n) in PHP,
+where `mb_str_split` builds the whole character array first. What differed was everything
+around the algorithm.
 
 ## `==` means three different things
 
@@ -87,7 +91,6 @@ non-ASCII input". For this problem the contract's non-ASCII case does not catch 
   complexity (O(n) time; O(n) space, because `mb_str_split` builds an array of characters
   first). Don't confuse it with `count_chars`, which also counts but counts **bytes**, so it
   has the same `"Ёё"` / `"Бс"` problem as `str_split`.
-
 - Python's single map (+1 for `s`, −1 for `t`, check all zero) avoids comparing two maps
   entirely, so the TypeScript equality problem never comes up. Worth trying first next time.
 - An early `if lengths differ: return false` skips all the counting for a common negative case.
