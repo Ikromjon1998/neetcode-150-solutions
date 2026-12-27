@@ -15,6 +15,10 @@ PY      := $(VENV)/bin/python
 PIP     := $(VENV)/bin/pip
 PYTEST  := $(VENV)/bin/pytest
 
+# LANG is also the locale variable every shell exports (C.UTF-8, en_US.UTF-8, ...), and make
+# imports it. Only a non-empty LANG given on the make command line selects a language.
+LANG_FLAG := $(if $(and $(filter command line,$(origin LANG)),$(LANG)),--lang $(LANG),)
+
 .PHONY: help
 help: ## Show this list
 	@echo "NeetCode monorepo"
@@ -105,7 +109,7 @@ test-solved: ## Test every problem you have solved, and only those. What CI runs
 .PHONY: try
 try: ## THE LOOP: run one problem in all three languages. SLUG=two-sum [LANG=python]
 	@test -n "$(SLUG)" || { echo "Usage: make try SLUG=two-sum [LANG=python|typescript|php]"; exit 1; }
-	@$(PY) tools/try_problem.py $(SLUG) $(if $(LANG),--lang $(LANG),) || true
+	@$(PY) tools/try_problem.py $(SLUG) $(LANG_FLAG) || true
 
 .PHONY: test-contracts
 test-contracts: ## Validate every contract file against the JSON schema
@@ -164,12 +168,12 @@ status: ## Which problems are solved, per language
 .PHONY: show
 show: ## Print a worked answer without touching any file. SLUG=two-sum [LANG=python]
 	@test -n "$(SLUG)" || { echo "Usage: make show SLUG=two-sum [LANG=python|typescript|php]"; exit 1; }
-	@$(PY) tools/solutions.py show --slug $(SLUG) $(if $(LANG),--lang $(LANG),)
+	@$(PY) tools/solutions.py show --slug $(SLUG) $(LANG_FLAG)
 
 .PHONY: solution
 solution: ## Copy a worked answer over your stub. SLUG=two-sum [LANG=..] — `make restore` undoes it
 	@test -n "$(SLUG)" || { echo "Usage: make solution SLUG=two-sum [LANG=python|typescript|php]"; exit 1; }
-	@$(PY) tools/solutions.py apply --slug $(SLUG) $(if $(LANG),--lang $(LANG),)
+	@$(PY) tools/solutions.py apply --slug $(SLUG) $(LANG_FLAG)
 
 .PHONY: restore
 restore: ## Undo `make solution` / `make verify-solutions` — put your own files back
